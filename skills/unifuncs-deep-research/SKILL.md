@@ -58,7 +58,7 @@ python3 deep-research-query-task.py "task_id"
 ## Options
 
 ```text
-usage: deep-research-report.py [-h] [--model {u1,u1-pro,u2,u3}]
+usage: deep-research-report.py [-h] [--model {u1,u1-pro,u2,u3,u3-pro}]
                                [--stream | --no-stream]
                                [--timeout TIMEOUT]
                                [--stream-file STREAM_FILE]
@@ -82,8 +82,8 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  --model {u1,u1-pro,u2,u3}
-                        Model to use (default: u3).
+  --model {u1,u1-pro,u2,u3,u3-pro}
+                        Model to use (default: u3), u1 and u2 per are deprecated, u3 is the new default.
   --stream              Enable streaming output (default).
   --no-stream           Disable streaming and wait for full response.
   --timeout TIMEOUT     Max streaming wait time in seconds (default:

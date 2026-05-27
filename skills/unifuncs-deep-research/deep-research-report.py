@@ -33,7 +33,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("query", nargs="?", help="User query sent to Deep Research.")
     parser.add_argument(
         "--model",
-        choices=["u1", "u1-pro", "u2", "u3"],
+        choices=["u1", "u1-pro", "u2", "u3", "u3-pro"],
         default=DEFAULT_MODEL,
         help=f"Model to use (default: {DEFAULT_MODEL}).",
     )

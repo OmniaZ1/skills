@@ -51,7 +51,7 @@ python3 deep-search-query-task.py "task_id"
 ## Options
 
 ```text
-usage: deep-search-report.py [-h] [--model {s1,s2,s3}]
+usage: deep-search-report.py [-h] [--model {s1,s2,s3,s3-pro}]
                              [--timeout TIMEOUT]
                              [--stream-file STREAM_FILE]
                              [--read-stream-file] [--language {zh,en}]
@@ -75,7 +75,7 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  --model {s1,s2,s3}    Model to use (default: s3).
+  --model {s1,s2,s3,s3-pro}    Model to use (default: s3), s1 and s2 per are deprecated, s3 is the new default.
   --timeout TIMEOUT     Max streaming wait time in seconds (default:
                         900).
   --stream-file STREAM_FILE
