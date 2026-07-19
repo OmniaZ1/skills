@@ -3,6 +3,12 @@ name: unifuncs-reader
 description: Use UniFuncs Reader API to read web pages and documents such as PDF and Word and Excel and PPTX URL, with AI-powered content extraction. Use this skill when users need to read, crawl, or extract content from web pages or documents.
 argument-hint: [URL]
 allowed-tools: Bash(python*:*)
+
+required_environment_variables: [UNIFUNCS_API_KEY]
+metadata:
+  hermes:
+    tags: [web-search, api, unifuncs]
+triggers: 阅读, 抓取, 提取, read, fetch, extract, 网页内容, 文档阅读
 ---
 
 # UniFuncs Reader Skill
@@ -12,7 +18,7 @@ Read web pages url and documents (PDF, Word, Excel, and PPTX) url with AI-powere
 ## First-Time Setup
 
 1. Go to <https://unifuncs.com/account> to get your API key.
-2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"`
+2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"` (Linux/macOS) or `set UNIFUNCS_API_KEY=sk-your-api-key` (Windows CMD)
 
 ## When to Use
 
@@ -21,7 +27,7 @@ You have a web page or document URL and need to extract readable content from it
 ## Usage
 
 ```bash
-python3 read.py "https://example.com"
+python read.py "https://example.com"
 ```
 
 ## Options
@@ -76,3 +82,8 @@ options:
 Examples:
   read.py "https://mp.weixin.qq.com/s/wmoNh44A4ofkawPNVx_g6A" --format md
 ```
+
+## Hermes Agent Compatibility
+
+In Hermes Agent, use `python` (not `python3`) to run scripts.
+Set `UNIFUNCS_API_KEY` as an environment variable.

@@ -3,6 +3,12 @@ name: unifuncs-search
 description: Use unifuncs-search for real-time web search. Use this skill when users want to search the web, find articles, look up information, get the latest news, discover resources, or ask to "search", "find", "look up", check "latest updates", "find related articles", or otherwise retrieve up-to-date information from the internet.
 argument-hint: [query]
 allowed-tools: Bash(python*:*)
+
+required_environment_variables: [UNIFUNCS_API_KEY]
+metadata:
+  hermes:
+    tags: [web-search, api, unifuncs]
+triggers: 搜索, 查找, search, find, look up, 联网搜索, 实时信息
 ---
 
 # UniFuncs Real-Time Web Search Skill
@@ -12,7 +18,7 @@ A fast real-time web search service.
 ## First-Time Setup
 
 1. Go to <https://unifuncs.com/account> to get your API key.
-2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"`
+2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"` (Linux/macOS) or `set UNIFUNCS_API_KEY=sk-your-api-key` (Windows CMD)
 
 ## When to Use
 
@@ -30,7 +36,7 @@ You do not have a specific URL yet.
 ## Usage
 
 ```bash
-python3 search.py "query"
+python search.py "query"
 ```
 
 ## Options
@@ -62,3 +68,8 @@ options:
 Examples:
   search.py "today's gold price" --page 1 --count 5
 ```
+
+## Hermes Agent Compatibility
+
+In Hermes Agent, use `python` (not `python3`) to run scripts.
+Set `UNIFUNCS_API_KEY` as an environment variable.

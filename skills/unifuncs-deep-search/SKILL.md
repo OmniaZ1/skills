@@ -2,7 +2,13 @@
 name: unifuncs-deep-search
 description: Use UniFuncs Deep Search API for fast, comprehensive information gathering. Use this skill when users ask for deep search, broad investigation, or in-depth topic coverage.
 argument-hint: [query]
-allowed-tools: Bash(python3:*)
+allowed-tools: Bash(python:*)
+
+required_environment_variables: [UNIFUNCS_API_KEY]
+metadata:
+  hermes:
+    tags: [web-search, api, unifuncs]
+triggers: 深度搜索, 深搜, 深度调查, deep search, 全面搜索, 多源验证, 反幻觉
 ---
 
 # UniFuncs Deep Search Skill
@@ -12,7 +18,7 @@ Use this tool for deep search and deep investigation on a specific topic, produc
 ## First-Time Setup
 
 1. Go to <https://unifuncs.com/account> to get your API key.
-2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"`
+2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"` (Linux/macOS) or `set UNIFUNCS_API_KEY=sk-your-api-key` (Windows CMD)
 
 ## When to Use
 
@@ -31,13 +37,13 @@ The skills is split into 3 independent entries:
 ### 1) Sync result: deep-search-report.py
 
 ```bash
-python3 deep-search-report.py "query"
+python deep-search-report.py "query"
 ```
 
 ### 2) Async task creation: create_task
 
 ```bash
-python3 deep-search-create-task.py "query"
+python deep-search-create-task.py "query"
 ```
 
 This returns `task_id`.
@@ -45,7 +51,7 @@ This returns `task_id`.
 ### 3) Async task query: query_task
 
 ```bash
-python3 deep-search-query-task.py "task_id"
+python deep-search-query-task.py "task_id"
 ```
 
 ## Options
@@ -107,3 +113,8 @@ options:
   --raw-response        Print full API response JSON instead of concise
                         text.
 ```
+
+## Hermes Agent Compatibility
+
+In Hermes Agent, use `python` (not `python3`) to run scripts.
+Set `UNIFUNCS_API_KEY` as an environment variable.

@@ -2,7 +2,13 @@
 name: unifuncs-deep-research
 description: Use UniFuncs Deep Research API to run in-depth research and generate long-form reports (10,000 words or more). Use this skill when users request deep research, research reports, or comprehensive analysis.
 argument-hint: [query]
-allowed-tools: Bash(python3:*)
+allowed-tools: Bash(python:*)
+
+required_environment_variables: [UNIFUNCS_API_KEY]
+metadata:
+  hermes:
+    tags: [web-search, api, unifuncs]
+triggers: 深度研究, 深研, 深度调研, deep research, 研究报告, 长篇分析, 综合分析
 ---
 
 # UniFuncs Deep Research Skill
@@ -16,7 +22,7 @@ If the intent is still ambiguous after your summary, ask one short clarifying qu
 ## First-Time Setup
 
 1. Go to <https://unifuncs.com/account> to get your API key.
-2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"`
+2. Set the environment variable: `export UNIFUNCS_API_KEY="sk-your-api-key"` (Linux/macOS) or `set UNIFUNCS_API_KEY=sk-your-api-key` (Windows CMD)
 
 ## When to Use
 
@@ -38,13 +44,13 @@ The skills is split into 3 independent entries:
 ### 1) Sync report: deep-research-report.py
 
 ```bash
-python3 deep-research-report.py "query"
+python deep-research-report.py "query"
 ```
 
 ### 2) Async task creation: create_task
 
 ```bash
-python3 deep-research-create-task.py "query"
+python deep-research-create-task.py "query"
 ```
 
 This returns `task_id`.
@@ -52,7 +58,7 @@ This returns `task_id`.
 ### 3) Async task query: query_task
 
 ```bash
-python3 deep-research-query-task.py "task_id"
+python deep-research-query-task.py "task_id"
 ```
 
 ## Options
@@ -124,3 +130,8 @@ options:
 - `zhihu-article` - Zhihu article
 - `zhihu-answer` - Zhihu answer
 - `weibo-article` - Weibo article
+
+## Hermes Agent Compatibility
+
+In Hermes Agent, use `python` (not `python3`) to run scripts.
+Set `UNIFUNCS_API_KEY` as an environment variable.

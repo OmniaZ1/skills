@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """
 UniFuncs Deep Research chat/completions client.
 Usage: ./deep-research-report.py "query" [options]
@@ -445,7 +445,7 @@ def main() -> None:
             output = extract_text_from_stream_file(temp_path)
             if not is_stream_done(temp_path):
                 command = (
-                    f'python3 "{os.path.abspath(__file__)}" --read-stream-file --stream-file "{temp_path}"'
+                    f'python "{os.path.abspath(__file__)}" --read-stream-file --stream-file "{temp_path}"'
                 )
                 notice_lines = [
                     "",
